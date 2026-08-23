@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      Receiving SMS, but deliberately NOT reading the SMS inbox.
+
+      RECEIVE_SMS delivers messages as they arrive. READ_SMS would additionally grant
+      access to every message already on the phone, and it is absent because nothing in
+      this app needs it: the user chose to start fresh from today, so there is no history
+      to import. Every permission an app does not ask for is one it cannot misuse.
+    -->
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+
+    <!-- Contact sync, so people can be picked by name instead of typed. Read-only. -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+
+    <!-- The one evening reminder to review the day's captures. Runtime-granted on 13+. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- App lock. USE_BIOMETRIC is install-time; the prompt itself asks the user. -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+
+    <!--
+      No internet permission, and that is the point.
+
+      The app is fully offline by design, and leaving INTERNET out makes that structural
+      rather than a promise: the OS will refuse a network connection even if some
+      dependency tried to open one. This single missing line is a stronger guarantee than
+      any amount of code review.
+    -->
+
+    <application
+        android:name=".GuptaFinanceApp"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.GuptaFinance"
+        android:enableOnBackInvokedCallback="true"
+        tools:targetApi="33"
+        android:allowBackup="false">
+        <!--
+          allowBackup="false" because Android's Auto Backup would copy the database to the
+          user's Google Drive, which contradicts the whole premise of this app. The backup
+          path here is the explicit export in Settings, which writes a file the user places
+          themselves. The cost is real and worth stating: uninstalling the app, or changing
+          the signing key, destroys the ledger unless an export was taken.
+        -->
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          android:permission restricts who may deliver to this receiver to holders of
+          BROADCAST_SMS, which only the system has. Without it, any app on the phone could
+          fabricate a bank alert and post an invented transaction into the ledger.
+        -->
+        <receiver
+            android:name=".capture.SmsReceiver"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter android:priority="800">
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+
+        <!--
+          exported="true" is required — the system, not the app, binds a notification
+          listener — and the BIND_NOTIFICATION_LISTENER_SERVICE permission is what makes
+          that safe: only the OS holds it, so no other app can bind here.
+        -->
+        <service
+            android:name=".capture.PaymentNotificationListener"
+            android:exported="true"
+            android:label="@string/notification_listener_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!--
+          The home-screen widget.
+
+          exported="true" because the launcher — a different app — is what sends APPWIDGET_UPDATE.
+          There is no android:permission counterpart here as there is on the SMS receiver, and none
+          is needed: an update broadcast only causes a redraw of numbers the user already owns. It
+          carries no data in and cannot create an entry.
+        -->
+        <receiver
+            android:name=".widget.GuptaWidgetReceiver"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/gupta_widget_info" />
+        </receiver>
+    </application>
+</manifest>

@@ -1,0 +1,23 @@
+# Build output — never commit, and exclude from OneDrive sync (see README).
+build/
+*/build/
+.gradle/
+.kotlin/
+
+# Local machine config — contains the absolute path to your Android SDK.
+local.properties
+
+# Signing material. NEVER commit these: losing control of the keystore means
+# someone else can sign an update to your app; losing the keystore itself means
+# you can never update the installed app without wiping its data.
+*.jks
+*.keystore
+keystore.properties
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/

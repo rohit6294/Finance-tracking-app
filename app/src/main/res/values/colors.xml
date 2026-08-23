@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Only the handful of colours the *platform* needs before Compose starts drawing.
+      The app's real palette lives in ui/theme/Color.kt, because Material 3 needs a full
+      tonal scheme in Kotlin and duplicating it here would guarantee the two drift apart.
+
+      window_background is the colour of the frame between the launcher tapping the icon
+      and the first frame Compose draws. Matching it to the theme's surface is what keeps
+      that moment from flashing white on a dark phone.
+    -->
+    <color name="window_background">#FFFBFDFA</color>
+    <color name="ic_launcher_background">#FF0F4F45</color>
+</resources>

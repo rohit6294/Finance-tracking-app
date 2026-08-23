@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      The window theme, which exists only for the moment before Compose takes over.
+      All real styling is in ui/theme/.
+
+      The parent is a platform theme rather than Theme.Material3.* on purpose: the
+      com.google.android.material library is not a dependency of this app, and adding it
+      solely to name a parent style would pull in a second, XML-based Material
+      implementation alongside the Compose one — two design systems in one APK, with
+      nothing using the second.
+
+      System bars are transparent because the Activity draws edge-to-edge and Compose
+      applies the insets itself. Leaving them opaque would produce a coloured strip that no
+      longer matches whatever surface has been scrolled underneath it.
+    -->
+    <style name="Theme.GuptaFinance" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

@@ -1,0 +1,18 @@
+<!--
+  Notification icons are drawn as a mask: Android throws away every colour and uses only the
+  alpha channel, tinting the result to match the system UI. So this is deliberately a solid
+  white silhouette on transparent — anything else would render as a grey blob.
+
+  24dp viewport, matching the platform's status-bar icon size.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- A rupee sign: the one glyph that says "money" without needing a legend. -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M6,3h11v2h-4.1c0.7,0.5 1.2,1.2 1.4,2H17v2h-2.6c-0.4,2.3 -2.4,4 -4.8,4H9.3l5.9,6H12.4L6.5,13v-2h3.1c1.5,0 2.7,-0.8 3.1,-2H6V7h6.7c-0.4,-1.2 -1.6,-2 -3.1,-2H6V3z" />
+</vector>

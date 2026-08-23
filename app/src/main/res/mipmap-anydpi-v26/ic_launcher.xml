@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  minSdk is 26, which is exactly where adaptive icons arrive — so this one XML covers every
+  device the app can be installed on and no density-specific PNG fallbacks are needed.
+
+  <monochrome> supplies the themed-icon variant Android 13 tints to the user's wallpaper
+  palette. Older platforms ignore the element.
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_foreground" />
+</adaptive-icon>

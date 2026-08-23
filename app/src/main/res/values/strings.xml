@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gupta Finance</string>
+
+    <!-- Shown in Settings > Notification access, next to the on/off switch. -->
+    <string name="notification_listener_label">Gupta Finance payment capture</string>
+
+    <!-- Shown in the launcher's widget picker. -->
+    <string name="widget_description">What is left this month, and anything waiting to be confirmed.</string>
+</resources>
