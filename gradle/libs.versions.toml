@@ -9,9 +9,9 @@ agp = "9.3.1"
 kotlin = "2.3.21"
 ksp = "2.3.11"
 
-# compileSdk 37 needs AGP 9.1.1+; targetSdk stays at 36 deliberately (see
-# app/build.gradle.kts for why).
-compileSdk = "37"
+# Compile and target the current stable Android API so a stock Android Studio
+# SDK installation can build the project without preview packages.
+compileSdk = "36"
 targetSdk = "36"
 minSdk = "26"
 
