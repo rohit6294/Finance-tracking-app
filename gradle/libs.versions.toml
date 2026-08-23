@@ -1,39 +1,27 @@
 [versions]
-# Toolchain, pinned to versions verified to exist on Google's and Maven Central's
-# repositories rather than remembered. AGP 9.3.1 is the current stable line; its
-# release notes list Gradle 9.5.0 as both the minimum and the tested default, and
-# Gradle 9.5 runs on any JDK from 17 to 26 — which matters because Android Studio
-# builds with its own bundled JetBrains Runtime, and a Gradle whose JDK ceiling sat
-# below that runtime would fail on the very first sync.
-agp = "9.3.1"
-kotlin = "2.3.21"
-ksp = "2.3.11"
+agp = "8.8.2"
+kotlin = "2.1.0"
+ksp = "2.1.0-1.0.29"
 
-# Compile and target the current stable Android API so a stock Android Studio
-# SDK installation can build the project without preview packages.
-compileSdk = "36"
-targetSdk = "36"
+compileSdk = "35"
+targetSdk = "35"
 minSdk = "26"
 
-coreKtx = "1.19.0"
-lifecycle = "2.11.0"
-activityCompose = "1.13.0"
-composeBom = "2026.08.00"
-navigationCompose = "2.9.8"
-room = "2.8.4"
-work = "2.11.2"
+coreKtx = "1.15.0"
+lifecycle = "2.8.7"
+activityCompose = "1.10.0"
+composeBom = "2024.12.01"
+navigationCompose = "2.8.7"
+room = "2.6.1"
+work = "2.10.0"
 glance = "1.1.1"
 biometric = "1.1.0"
-# Only needed because BiometricPrompt takes a FragmentActivity, and biometric 1.1.0
-# would otherwise drag in fragment 1.2.5 — a 2020 release whose FragmentActivity was
-# compiled against activity 1.1.0, five years behind the activity 1.13 this app uses.
-# Pinning it forward keeps one Activity hierarchy instead of two.
-fragment = "1.9.0"
-serialization = "1.11.0"
-datastore = "1.2.1"
+fragment = "1.8.6"
+serialization = "1.7.3"
+datastore = "1.1.2"
 junit = "4.13.2"
-coroutinesTest = "1.11.0"
-androidxJunit = "1.3.0"
+coroutinesTest = "1.9.0"
+androidxJunit = "1.2.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -48,17 +36,12 @@ androidx-compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graph
 androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
 androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
 androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
-# Frozen at 1.7.8 inside the BOM — the module is no longer developed, but it is
-# still published and still resolves, and hand-vendoring 40 icon paths to avoid it
-# would be a poor trade.
 androidx-compose-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
 
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
 
-# room-ktx was folded into room-runtime in Room 2.7, so listing it here would now
-# resolve an empty artifact. The coroutine and Flow support it used to carry is in
-# room-runtime.
 androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
 androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
 androidx-room-testing = { group = "androidx.room", name = "room-testing", version.ref = "room" }
 
