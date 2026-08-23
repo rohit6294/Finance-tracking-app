@@ -28,7 +28,7 @@ Automatic capture is a convenience, not a replacement for review. A payment migh
 
 ## Build and run
 
-1. Install the current Android Studio and Android SDK platform 36.
+1. Install Android Studio and Android SDK platform 35 (Android 15).
 2. Open this folder in Android Studio.
 3. Let Gradle sync, then run the `app` configuration on a physical Android device (Android 8.0 / API 26 or newer).
 4. Grant only the optional permissions you want: SMS capture, contacts and notifications.
